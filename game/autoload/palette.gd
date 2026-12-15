@@ -7,6 +7,10 @@ extends Node
 
 signal changed
 
+## `caution` is every theme's amber: halfway from its core to its alarm,
+## the color the memory gauge's sweep passes through as pressure warms it
+## (gauge.gd). The Yggdrasil System's register draws its caution band in
+## it (YGG-3); keep the two apps' Yggdrasil values the same.
 const THEMES: Dictionary[String, Dictionary] = {
 	"nerv": {
 		"ground": Color("#07050A"),
@@ -15,6 +19,7 @@ const THEMES: Dictionary[String, Dictionary] = {
 		"core": Color("#F2C230"),
 		"cool": Color("#3A5BD9"),
 		"alarm": Color("#FF3A1A"),
+		"caution": Color("#F87E25"),
 		"magi": Color("#E07A2C"),
 		"breath_period": 12.0,
 	},
@@ -25,6 +30,7 @@ const THEMES: Dictionary[String, Dictionary] = {
 		"core": Color("#F2D48A"),
 		"cool": Color("#9EF0C8"),
 		"alarm": Color("#FF7A1A"),
+		"caution": Color("#F8A752"),
 		"magi": Color("#D9B27C"),
 		"breath_period": 10.0,
 	},
@@ -38,6 +44,7 @@ const THEMES: Dictionary[String, Dictionary] = {
 		"core": Color("#F2C94C"),
 		"cool": Color("#6FD3FF"),
 		"alarm": Color("#E8365A"),
+		"caution": Color("#ED8053"),
 		"magi": Color("#FFD166"),
 		"breath_period": 10.0,
 	},
@@ -51,6 +58,7 @@ const THEMES: Dictionary[String, Dictionary] = {
 		"core": Color("#E5B85C"),
 		"cool": Color("#62E5C6"),
 		"alarm": Color("#C93A5E"),
+		"caution": Color("#D7795D"),
 		"magi": Color("#E8A552"),
 		"breath_period": 11.0,
 	},
@@ -63,6 +71,7 @@ const THEMES: Dictionary[String, Dictionary] = {
 		"core": Color("#FFB347"),
 		"cool": Color("#7FB8A8"),
 		"alarm": Color("#FF4D2E"),
+		"caution": Color("#FF803A"),
 		"magi": Color("#FFA53A"),
 		"breath_period": 12.0,
 	},
@@ -76,6 +85,7 @@ const THEMES: Dictionary[String, Dictionary] = {
 		"core": Color("#F26BD6"),
 		"cool": Color("#BF9BFF"),
 		"alarm": Color("#FF3B7A"),
+		"caution": Color("#F853A8"),
 		"magi": Color("#E9A6FF"),
 		"breath_period": 10.0,
 	},
@@ -88,6 +98,7 @@ const THEMES: Dictionary[String, Dictionary] = {
 		"core": Color("#F4E58A"),
 		"cool": Color("#8FE3FF"),
 		"alarm": Color("#FF6A3D"),
+		"caution": Color("#FAA864"),
 		"magi": Color("#FFC13B"),
 		"breath_period": 12.0,
 	},
