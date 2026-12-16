@@ -19,7 +19,7 @@ extends Node2D
 ## user://dock.cfg with a screen rect; while that file exists the piece is
 ## the sigil alone, filling that rect, borderless and on top. When the
 ## file goes away the piece returns to its own prefs. Nothing about
-## docking is saved. The file may also say `hidden = true`: the cockpit's
+## docking is saved; a palette chosen with P while docked is, alone. The file may also say `hidden = true`: the cockpit's
 ## HUD is stowed, so the docked sigil stows with it (drawn as nothing and
 ## letting clicks through) until the key goes false or the file goes away.
 ## macOS also hides the whole app through System Events; Linux has no such
@@ -181,7 +181,15 @@ func _fit_to_screen(recenter: bool, keep_inside := true) -> void:
 
 func _save_prefs() -> void:
 	if docked:
-		return  # the dock's geometry and modes are not ours to keep
+		# The dock's geometry and modes are not ours to keep, but the palette
+		# is the user's choice wherever P is pressed: keep it alone, leaving
+		# the rest of the file as the undocked piece last saved it.
+		var kept := ConfigFile.new()
+		kept.load(PREFS)  # none yet is fine: the palette alone, then
+		if kept.get_value("look", "palette", "") != Palette.theme_name:
+			kept.set_value("look", "palette", Palette.theme_name)
+			kept.save(PREFS)
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("look", "palette", Palette.theme_name)
 	cfg.set_value("look", "minimal", minimal)
