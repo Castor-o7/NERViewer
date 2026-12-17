@@ -6,7 +6,11 @@
 #   Linux: dist/linux/NERViewer.<arch> (x86_64 or arm64, from uname -m),
 #          its NERViewer.pck, and dist/linux/yggstat. NERVIEWER_ARCH=<other>
 #          cross-exports to dist/linux-<other> and leaves dist/linux alone.
-#          Needs the Godot 4.7.2 Linux export templates and python3.
+#          Needs the Godot 4.7.2 Linux export templates and python3. The
+#          x86_64 export uses our patched release template, never the stock
+#          one: stock 4.7.2 crashes after 2^31 RIDs, ~21 h of NERViewer
+#          (godotengine/godot#124509). tools/godot-template/build.sh builds
+#          it; the build stops if it's missing or isn't the pinned sha256.
 # Godot is GODOT=..., else godot or godot4 on PATH, else Godot.app on
 # macOS or the Flathub org.godotengine.Godot on Linux.
 set -e
@@ -125,6 +129,11 @@ case "$(uname)" in
     [ "$ARCH" = "$HOST" ] || OUT=dist/linux-$ARCH
     TEMPLATE=linux_release.$ARCH
     template "${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates"
+    # The preset reads the release template from res://.template; arm64
+    # has no patched build yet and stays on the stock one.
+    if [ "$ARCH" = x86_64 ]; then
+      tools/godot-template/link.sh game
+    fi
     EXE=$OUT/NERViewer.$ARCH
 
     echo "-- helper"

@@ -1,0 +1,29 @@
+From 0ca3f135cc34dcc9de1af9014cb849170654b02f Mon Sep 17 00:00:00 2001
+From: jade-blenny <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 15:29:21 -0500
+Subject: [PATCH] Core: Fix RID validator collision with freed sentinel
+ (godotengine/godot#124819)
+
+Upstream's one line, cherry-picked onto 4.7.2-stable for issue #124509.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ core/templates/rid_owner.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/core/templates/rid_owner.h b/core/templates/rid_owner.h
+index f97a905..75f0fb2 100644
+--- a/core/templates/rid_owner.h
++++ b/core/templates/rid_owner.h
+@@ -154,7 +154,7 @@ class RID_Alloc : public RID_AllocBase {
+ 		uint32_t free_chunk = free_index / elements_in_chunk;
+ 		uint32_t free_element = free_index % elements_in_chunk;
+ 
+-		uint32_t validator = 1 + (uint32_t)(_gen_id() % 0x7FFFFFFF);
++		uint32_t validator = 1 + (uint32_t)(_gen_id() % 0x7FFFFFFE);
+ 		uint64_t id = validator;
+ 		id <<= 32;
+ 		id |= free_index;
+-- 
+2.56.1
+
