@@ -1,7 +1,22 @@
-Hello, you found my other visualizer! good job. This is the small, but loud accompaniment to the YggdrasilSystem that provides the 
-system analytics aspects of the HUD. It has a big mode that monitors all system analytics in a little window that can be stowed in 
+# NERViewer
+
+A small but loud system monitor, straight off the bridge of a 90s anime.
+
+![NERViewer under load, on made-up readings: the CPU core ring lit up in the middle, with memory, load, uptime, CPU history and network around it](docs/images/nerviewer.png)
+
+Hello, you found my other visualizer! Good job. This is the small, but loud accompaniment to the [YggdrasilSystem](https://github.com/Castor-o7/YggdrasilSystem) that provides the
+system analytics aspects of the HUD. It has a big mode that monitors all system analytics in a little window that can be stowed in
 the overhead compartment. OR you can dock this bad boy into the YggdrasilSystem and find yourself living the neofuturist pixel fantasy
-you always dreamed of! Aaaahahahaha!!! You can't see me right now but I'm laughing like an anime character from the 90s. Ook, bye now! 
+you always dreamed of! Aaaahahahaha!!! You can't see me right now but I'm laughing like an anime character from the 90s. Ook, bye now!
+
+## Where it runs
+
+| | On its own | Docked in YggdrasilSystem |
+|---|---|---|
+| Linux | Yes | Yes, on KDE Plasma 6 |
+| macOS | Yes, where it began; the changes since the Linux port still need a run on a Mac | Written, not yet tried on a Mac |
+
+What's left to check on the Mac is in [docs/mac-checklist.md](docs/mac-checklist.md).
 
 ## Install
 
@@ -21,8 +36,11 @@ PATH, else `/Applications/Godot.app`. Re-running install restarts it.
 
 Needs python3 (the stat helper, `helper/yggstat.py`, is a script: no
 compiler) and the Godot 4.7.2 Linux export templates for the machine:
-`NERViewer.x86_64` from `linux_release.x86_64`, or on an ARM box (a Pi 5,
-Asahi) `NERViewer.arm64` from `linux_release.arm64`.
+`NERViewer.x86_64`, or on an ARM box (a Pi 5, Asahi) `NERViewer.arm64`
+from `linux_release.arm64`. The x86_64 build also needs our patched release
+template, built once with `tools/godot-template/build.sh` (it compiles
+Godot, to fix a crash the stock 4.7.2 template has after about 21 hours
+up); the build stops without it.
 `NERVIEWER_ARCH=arm64` (or `x86_64`) cross-exports for the other into
 `dist/linux-arm64/` (or `dist/linux-x86_64/`), leaving this machine's
 `dist/linux/` alone. Godot is `GODOT=/path/to/godot` if set, else `godot`
